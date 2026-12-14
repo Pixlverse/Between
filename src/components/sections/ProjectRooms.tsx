@@ -7,7 +7,7 @@ import type { TeamMember } from "@/content/home";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type Project = {
+export type Project = {
   sector: string;
   name: string;
   text: string;
@@ -16,73 +16,91 @@ type Project = {
   room: { id: string; lead: boolean; name: string }[];
 };
 
-/** Where each person stands: on the inner ring if they are in this room, back on the outer ring if not. */
-function seat(members: TeamMember[], room: Project["room"], id: string) {
+/*
+ * The stage is a room seen from above (100 × 100 units): walls with a door at the bottom,
+ * a long table in the middle. People on the brief take seats at the table, the lead at its head.
+ * Everyone else waits outside the door.
+ */
+const HEAD = { x: 17, y: 42 };
+const SIDE_X = [33, 45, 57, 69];
+const SEATS = [
+  ...SIDE_X.flatMap((x) => [
+    { x, y: 22 },
+    { x, y: 62 },
+  ]),
+  { x: 83, y: 42 },
+];
+
+type Room = { id: string; lead: boolean; name: string }[];
+
+function seat(members: TeamMember[], room: Room, id: string) {
   const k = room.findIndex((r) => r.id === id);
   if (k >= 0) {
-    const a = (k / room.length) * Math.PI * 2 - Math.PI / 2;
-    return { x: 50 + Math.cos(a) * 31, y: 50 + Math.sin(a) * 31, in: true, lead: room[k].lead };
+    const r = room[k];
+    if (r.lead) return { ...HEAD, in: true, lead: true };
+    const order = room.filter((x) => !x.lead).findIndex((x) => x.id === id);
+    const spot = SEATS[Math.min(order, SEATS.length - 1)];
+    return { ...spot, in: true, lead: false };
   }
-  const i = members.findIndex((m) => m.initials === id);
-  const a = (i / members.length) * Math.PI * 2 - Math.PI / 2 + 0.3;
-  return { x: 50 + Math.cos(a) * 47, y: 50 + Math.sin(a) * 47, in: false, lead: false };
+  // outside, in a row below the door
+  const outside = members.filter((m) => !room.some((r) => r.id === m.initials));
+  const j = outside.findIndex((m) => m.initials === id);
+  const span = Math.min(70, outside.length * 11);
+  const x = 50 - span / 2 + (outside.length > 1 ? (j * span) / (outside.length - 1) : span / 2);
+  return { x, y: 93, in: false, lead: false };
 }
 
-/** The room for one brief: the people on it gather around the core, everyone else steps back. */
-function RoomStage({ members, project, index }: { members: TeamMember[]; project: Project; index: number }) {
+/** The room for one brief: the people on it walk in and sit at the table, everyone else waits outside. */
+export function RoomStage({
+  members,
+  room,
+  index,
+  headLabel = "Lead",
+}: {
+  members: TeamMember[];
+  room: Room;
+  index: number;
+  headLabel?: string;
+}) {
   return (
     <div className="proom" aria-hidden="true">
       <div className="proom__stage">
-        <span className="proom__ring proom__ring--outer" />
-        <span className="proom__ring proom__ring--inner" />
-        <span className="proom__glow" />
-        <svg className="proom__links" viewBox="0 0 100 100" preserveAspectRatio="none">
-          {members.map((m) => {
-            const s = seat(members, project.room, m.initials);
-            return (
-              <motion.line
-                key={m.initials}
-                x1={50}
-                y1={50}
-                initial={false}
-                animate={{ x2: s.x, y2: s.y, opacity: s.in ? 1 : 0 }}
-                transition={{ duration: 0.9, ease: EASE }}
-                className={s.lead ? "is-lead" : ""}
-              />
-            );
-          })}
-        </svg>
+        <span className="proom__floor" />
+        <span className="proom__wall" />
+        <span className="proom__door" />
         <motion.div
           key={index}
-          className="proom__core"
-          initial={{ scale: 0.8, rotate: -20 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 260, damping: 18 }}
+          className="proom__table"
+          initial={{ scaleX: 0.92, opacity: 0.6 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ duration: 0.8, ease: EASE }}
         >
-          <Image src="/brand/icon-192.png" alt="" width={96} height={96} />
+          <Image src="/brand/icon-192.png" alt="" width={72} height={72} className="proom__mark" />
+          <span className="proom__sheet proom__sheet--1" />
+          <span className="proom__sheet proom__sheet--2" />
         </motion.div>
         {members.map((m, i) => {
-          const s = seat(members, project.room, m.initials);
+          const s = seat(members, room, m.initials);
           return (
             <motion.span
               key={m.initials}
               className={`proom__face${s.in ? " is-in" : ""}${s.lead ? " is-lead" : ""}`}
               initial={false}
-              animate={{ left: `${s.x}%`, top: `${s.y}%`, scale: s.in ? 1 : 0.62, opacity: s.in ? 1 : 0.35 }}
-              transition={{ type: "spring", stiffness: 120, damping: 17, delay: s.in ? i * 0.03 : 0 }}
+              animate={{ left: `${s.x}%`, top: `${s.y}%`, scale: s.in ? 1 : 0.7, opacity: s.in ? 1 : 0.4 }}
+              transition={{ type: "spring", stiffness: 90, damping: 16, delay: i * 0.04 }}
             >
               {m.initials}
-              {s.lead ? <i className="proom__lead">Lead</i> : null}
+              {s.lead ? <i className="proom__lead">{headLabel}</i> : null}
             </motion.span>
           );
         })}
       </div>
       <div className="proom__caption">
         <span className="proom__count">
-          {String(project.room.length).padStart(2, "0")}
+          {String(room.length).padStart(2, "0")}
           <small>/{String(members.length).padStart(2, "0")}</small>
         </span>
-        <span className="proom__names">{project.room.map((r) => r.name).join(" · ")}</span>
+        <span className="proom__names">{room.map((r) => r.name).join(" · ")}</span>
       </div>
     </div>
   );
@@ -141,7 +159,7 @@ export function ProjectRooms({ items, members }: { items: Project[]; members: Te
   return (
     <div className="rooms">
       <div className="rooms__stage">
-        <RoomStage members={members} project={items[active]} index={active} />
+        <RoomStage members={members} room={items[active].room} index={active} />
       </div>
       <div className="rooms__list">
         {items.map((p, i) => (

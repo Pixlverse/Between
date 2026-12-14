@@ -11,7 +11,7 @@ const ROWS = 7;
 const GLYPHS = "0123456789+#%&ABCDEFGHJKLMNPRSTVX";
 
 /** Text that scrambles through random glyphs before settling, each time it changes. */
-function Scramble({ text }: { text: string }) {
+export function Scramble({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -36,11 +36,16 @@ function Scramble({ text }: { text: string }) {
 }
 
 /** Portrait, or until a photo exists, a monogram print in the brand colours. */
-function Portrait({ m, priority = false }: { m: TeamMember; priority?: boolean }) {
+export function Portrait({ m, priority = false }: { m: TeamMember; priority?: boolean }) {
   return (
     <div className={`portrait${m.lead ? " is-lead" : ""}`}>
       {m.photo ? (
         <Image src={m.photo} alt={m.name} fill sizes="(max-width: 900px) 90vw, 40vw" priority={priority} className="portrait__img" />
+      ) : m.logo ? (
+        <div className="portrait__mono portrait__mono--logo">
+          <span className="portrait__halftone" aria-hidden="true" />
+          <Image src={m.logo.src} alt={m.name} width={m.logo.width} height={m.logo.height} className="portrait__logo" />
+        </div>
       ) : (
         <div className="portrait__mono" aria-hidden="true">
           <span className="portrait__halftone" />
@@ -52,7 +57,7 @@ function Portrait({ m, priority = false }: { m: TeamMember; priority?: boolean }
 }
 
 /** A wall of small squares that covers the frame and peels away diagonally, revealing the next person. */
-function PixelWipe({ seed }: { seed: number }) {
+export function PixelWipe({ seed }: { seed: number }) {
   return (
     <div className="wipe" aria-hidden="true">
       {Array.from({ length: COLS * ROWS }, (_, i) => {

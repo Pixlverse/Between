@@ -83,6 +83,8 @@ export type TeamMember = {
   org?: boolean;
   /** Portrait in /public, e.g. "/team/vk.jpg". Until set, a monogram portrait is drawn. */
   photo?: string;
+  /** For a studio: its wordmark (light version), shown in place of a portrait. */
+  logo?: { src: string; width: number; height: number };
 };
 
 export const team: TeamMember[] = [
@@ -134,6 +136,7 @@ export const team: TeamMember[] = [
     initials: "PX",
     name: "Pixlverse",
     org: true,
+    logo: { src: "/brand/pixlverse-light.png", width: 800, height: 203 },
     role: "Web development",
     bio: "A dedicated engineer. Websites for local, national and international brands.",
     stats: [{ value: "25+", label: "brands" }, { value: "4", label: "countries" }],
@@ -332,14 +335,14 @@ export const routes: {
     title: "Consulting",
     text: "A chat, a discussion, the right questions, or advice.",
     icon: "notes",
-    cta: { label: "Tell us what you need", kind: "anchor", href: "#talk" },
+    cta: { label: "Tell us what you need", kind: "anchor", href: "/build-your-room#consult" },
   },
   {
     route: "Route C",
     title: "A service",
     text: "One project, or a few, done end to end.",
     icon: "laptop",
-    cta: { label: "Build your room", kind: "anchor", href: "#talk" },
+    cta: { label: "Build your room", kind: "anchor", href: "/build-your-room#room" },
     dark: true,
   },
   {
@@ -347,7 +350,7 @@ export const routes: {
     title: "Ongoing support",
     text: "A team on retainer, month after month.",
     icon: "calendar",
-    cta: { label: "Build your room", kind: "anchor", href: "#talk" },
+    cta: { label: "Build your room", kind: "anchor", href: "/build-your-room#room" },
   },
 ];
 

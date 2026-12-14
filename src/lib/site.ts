@@ -33,27 +33,35 @@ export const waMessages = {
   coffee: "Hi between global, I'd like a coffee chat.",
 };
 
-/** Section anchors used across the page. */
+/** Pages of the site. Home sections are linked as "/#id"; on the homepage these scroll in place. */
+export const pages = {
+  home: "/",
+  team: "/team",
+  what: "/what-we-do",
+  work: "/work",
+  build: "/build-your-room",
+} as const;
+
 export const nav = [
-  { label: "The collective", href: "#collective" },
-  { label: "The team", href: "#team" },
-  { label: "Beyond marketing", href: "#beyond" },
-  { label: "What we do", href: "#what-we-do" },
-  { label: "Work", href: "#work" },
+  { label: "The collective", href: "/#collective" },
+  { label: "The team", href: pages.team },
+  { label: "Beyond marketing", href: "/#beyond" },
+  { label: "What we do", href: pages.what },
+  { label: "Work", href: pages.work },
   { label: "FAQ", href: "#faq" },
 ] as const;
 
 export const footerNav = {
   explore: [
-    { label: "The collective", href: "#collective" },
-    { label: "The team", href: "#team" },
-    { label: "Beyond marketing", href: "#beyond" },
-    { label: "What we do", href: "#what-we-do" },
-    { label: "Work", href: "#work" },
+    { label: "The collective", href: "/#collective" },
+    { label: "The team", href: pages.team },
+    { label: "Beyond marketing", href: "/#beyond" },
+    { label: "What we do", href: pages.what },
+    { label: "Work", href: pages.work },
   ],
   start: [
-    { label: "Build your room", href: "#build-your-room" },
-    { label: "How we work", href: "#how-we-work" },
+    { label: "Build your room", href: pages.build },
+    { label: "How we work", href: "/#how-we-work" },
     { label: "FAQ", href: "#faq" },
   ],
 };

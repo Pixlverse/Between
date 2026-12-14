@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { ArrowIcon } from "./icons";
+import { SiteLink } from "./SiteLink";
 
 type Variant = "primary" | "ghost" | "dark" | "whatsapp";
 
-/** Link styled as a button. External links open in a new tab. */
+/** Link styled as a button. External links open in a new tab; site paths navigate without a reload. */
 export function ButtonLink({
   href,
   children,
@@ -18,14 +19,22 @@ export function ButtonLink({
   className?: string;
 }) {
   const external = href.startsWith("http");
-  return (
-    <a
-      href={href}
-      className={`btn btn--${variant} ${className ?? ""}`}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-    >
+  const cls = `btn btn--${variant} ${className ?? ""}`;
+  const inner = (
+    <>
       <span className="btn__label">{children}</span>
       {arrow ? <ArrowIcon className="btn__arrow" /> : null}
-    </a>
+    </>
+  );
+  if (external)
+    return (
+      <a href={href} className={cls} target="_blank" rel="noopener noreferrer">
+        {inner}
+      </a>
+    );
+  return (
+    <SiteLink href={href} className={cls}>
+      {inner}
+    </SiteLink>
   );
 }

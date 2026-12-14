@@ -1,7 +1,7 @@
-import { faqs, team } from "@/content/home";
+import { team } from "@/content/home";
 import { site } from "./site";
 
-/** schema.org data describing the business, its people and its FAQ, for search engines and AI answers. */
+/** schema.org data describing the business and its people, on every page. Page-level data is in ./schema. */
 export function structuredData() {
   const orgId = `${site.url}/#organization`;
   const sameAs = Object.values(site.social).filter(Boolean);
@@ -50,15 +50,6 @@ export function structuredData() {
         name: site.name,
         publisher: { "@id": orgId },
         inLanguage: "en",
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${site.url}/#faq`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
       },
     ],
   };

@@ -3,7 +3,7 @@ import { Sora } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./sections.css";
-import { SvgDefs } from "@/components/illustrations/SvgDefs";
+import "./pages.css";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Cursor } from "@/components/ui/Cursor";
 import { Header } from "@/components/ui/Header";
@@ -68,7 +68,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }}
         />
-        <SvgDefs />
         <SmoothScroll>
           <a href="#main" className="skip-link">
             Skip to content

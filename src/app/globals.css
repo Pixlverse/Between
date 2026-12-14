@@ -1200,25 +1200,35 @@ ol {
 /* ---------- Footer ---------- */
 
 .footer {
+  position: relative;
   background: var(--ink);
   color: var(--paper);
   /* leaves room for the floating WhatsApp button */
-  padding-bottom: 110px;
+  padding: clamp(56px, 6vw, 96px) 0 110px;
+  overflow: hidden;
 }
 
-.footer__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
+.foot {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: end;
   padding-top: 40px;
   border-top: 1px solid var(--line-dark);
 }
 
-.footer__brand {
+.foot__brand {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.foot__line {
+  font-size: clamp(44px, 6vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
 }
 
 .footer__social {
@@ -1244,34 +1254,103 @@ ol {
   transform: translateY(-3px);
 }
 
-.footer__nav {
+.foot__nav {
   display: flex;
   gap: 56px;
   font-size: 15px;
   color: var(--muted-dark);
 }
 
-.footer__nav > div {
+.foot__nav > div {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
 }
 
-.footer__nav b {
+.foot__nav b {
+  color: var(--paper);
+  margin-bottom: 4px;
+}
+
+.foot__nav a:hover {
   color: var(--paper);
 }
 
-.footer__nav a:hover {
-  color: var(--paper);
+/* back to top: the logo square, turned into a button */
+.foot__up {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 22%;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 700;
+  transition:
+    transform 0.6s var(--ease),
+    border-radius 0.6s var(--ease);
+}
+
+.foot__up:hover {
+  transform: translateY(-6px) rotate(90deg);
+  border-radius: 50%;
+}
+
+.foot__up:hover span {
+  transform: rotate(-90deg);
+}
+
+.foot__up span {
+  transition: transform 0.6s var(--ease);
+}
+
+/* the pixel horizon */
+.pixels {
+  display: grid;
+  grid-template-columns: repeat(48, 1fr);
+  gap: 6px;
+  margin-top: clamp(48px, 6vw, 88px);
+}
+
+.pixels span {
+  aspect-ratio: 1;
+  border-radius: 22%;
+  background: var(--ink-3);
+  animation: pixel-wave 4.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.06s);
+  transition:
+    background-color 0.15s,
+    transform 0.3s var(--ease);
+}
+
+.pixels span:hover {
+  background: var(--accent);
+  transform: translateY(-8px) scale(1.25);
+  transition-duration: 0s, 0.2s;
+}
+
+@keyframes pixel-wave {
+  0%,
+  70%,
+  100% {
+    background-color: var(--ink-3);
+    transform: none;
+  }
+  80% {
+    background-color: var(--accent);
+    transform: translateY(-6px);
+  }
 }
 
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 12px 24px;
-  margin-top: 36px;
+  margin-top: 28px;
   font-size: 13px;
   color: #8790a0;
 }
@@ -1279,6 +1358,29 @@ ol {
 .footer__bottom a {
   color: var(--paper);
   font-weight: 600;
+}
+
+.foot__credit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+}
+
+.foot__pixlverse {
+  display: inline-flex;
+  opacity: 0.9;
+  transition: opacity 0.3s;
+}
+
+.foot__pixlverse:hover {
+  opacity: 1;
+}
+
+.foot__pixlverse img {
+  width: auto;
+  height: 16px;
+  transform: translateY(1px);
 }
 
 /* ==========================================================================
@@ -1302,9 +1404,20 @@ ol {
     gap: 18px;
   }
 
-  .footer__top {
-    flex-direction: column;
-    align-items: flex-start;
+  .foot {
+    grid-template-columns: 1fr auto;
+  }
+
+  .foot__brand {
+    grid-column: 1 / -1;
+  }
+
+  .pixels {
+    grid-template-columns: repeat(24, 1fr);
+  }
+
+  .pixels span:nth-child(n + 25) {
+    display: none;
   }
 }
 
@@ -1330,8 +1443,13 @@ ol {
     font-size: 15px;
   }
 
-  .footer__nav {
+  .foot__nav {
     gap: 40px;
+  }
+
+  .foot__up {
+    width: 56px;
+    height: 56px;
   }
 
   .footer {

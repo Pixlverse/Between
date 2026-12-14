@@ -1,0 +1,26 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ComponentProps } from "react";
+import { pages } from "@/lib/site";
+
+/**
+ * One link component for the whole site.
+ * - "/#id" on the homepage becomes "#id", so it glides there instead of reloading.
+ * - "#faq" (a section most pages have) falls back to the homepage's on pages without it.
+ * - "/" on the homepage scrolls back to the top.
+ * - Other site paths go through Next's Link (prefetched, no full reload); everything else is a plain <a>.
+ */
+export function SiteLink({ href, ...rest }: Omit<ComponentProps<"a">, "href"> & { href: string }) {
+  const path = usePathname();
+  let to = href;
+  if (path === pages.home && to.startsWith("/#")) to = to.slice(1);
+  if (path === pages.home && to === "/") to = "#top";
+  if (to === "#faq" && !PAGES_WITH_FAQ.has(path)) to = "/#faq";
+
+  if (to.startsWith("/")) return <Link href={to} {...rest} />;
+  return <a href={to} {...rest} />;
+}
+
+const PAGES_WITH_FAQ = new Set<string>([pages.home, pages.what, pages.build]);

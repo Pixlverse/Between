@@ -1,9 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, site, whatsappLink, waMessages } from "@/lib/site";
+import { nav, pages, site, whatsappLink, waMessages } from "@/lib/site";
 import { Logo } from "./Logo";
+import { SiteLink } from "./SiteLink";
 import { WhatsAppIcon } from "./icons";
 
 /**
@@ -11,6 +13,7 @@ import { WhatsAppIcon } from "./icons";
  * tucked away while scrolling down and back as soon as you scroll up.
  */
 export function Header() {
+  const path = usePathname();
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -21,6 +24,12 @@ export function Header() {
     setSolid(y > 40);
     setHidden(y > 400 && y > prev && !open);
   });
+
+  const [menuPath, setMenuPath] = useState(path);
+  if (menuPath !== path) {
+    setMenuPath(path);
+    setOpen(false);
+  }
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
@@ -36,20 +45,25 @@ export function Header() {
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="header__inner container">
-          <a href="#top" className="header__logo" aria-label="between global, back to top">
+          <SiteLink href="/" className="header__logo" aria-label="between global, home">
             <Logo height={30} priority />
-          </a>
+          </SiteLink>
           <nav className="header__nav" aria-label="Main">
             {nav.map((item) => (
-              <a key={item.href} href={item.href} className="header__link">
+              <SiteLink
+                key={item.href}
+                href={item.href}
+                className={`header__link${path === item.href ? " is-current" : ""}`}
+                aria-current={path === item.href ? "page" : undefined}
+              >
                 {item.label}
-              </a>
+              </SiteLink>
             ))}
           </nav>
           <div className="header__actions">
-            <a href="#build-your-room" className="btn btn--primary btn--sm header__cta">
+            <SiteLink href={pages.build} className="btn btn--primary btn--sm header__cta">
               <span className="btn__label">Build your room</span>
-            </a>
+            </SiteLink>
             <a
               href={whatsappLink(waMessages.general)}
               className="header__wa"
@@ -86,19 +100,19 @@ export function Header() {
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
           >
             <nav className="menu__nav container" aria-label="Mobile">
-              {[...nav, { label: "Build your room", href: "#build-your-room" }, { label: "Talk to us", href: "#talk" }].map(
+              {[...nav, { label: "Build your room", href: pages.build }, { label: "Talk to us", href: "#talk" }].map(
                 (item, i) => (
-                  <motion.a
+                  <motion.span
                     key={item.href + item.label}
-                    href={item.href}
-                    className="menu__link"
-                    onClick={() => setOpen(false)}
+                    className="menu__item"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {item.label}
-                  </motion.a>
+                    <SiteLink href={item.href} className="menu__link" onClick={() => setOpen(false)}>
+                      {item.label}
+                    </SiteLink>
+                  </motion.span>
                 ),
               )}
               <motion.div

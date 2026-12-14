@@ -24,7 +24,7 @@ export function Hero() {
             own the result with you: your sales, not just your&nbsp;marketing.
           </Reveal>
           <Reveal className="hero__ctas" delay={0.75} y={24}>
-            <ButtonLink href="#build-your-room" arrow>
+            <ButtonLink href="/build-your-room#room" arrow>
               Build your room
             </ButtonLink>
             <ButtonLink href="#talk" variant="ghost">

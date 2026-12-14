@@ -11,7 +11,8 @@ import { whatsappLink, waMessages } from "@/lib/site";
  * Four ways in, as four tall panels. The one you point at opens up; the rest fold down to their
  * letter. On phones all four sit open, one under another.
  */
-export function RoutePanels() {
+/** `local`: on the Build your room page itself, the links jump within the page. */
+export function RoutePanels({ local = false }: { local?: boolean }) {
   const [open, setOpen] = useState(2);
   return (
     <div className="rpanels">
@@ -43,7 +44,7 @@ export function RoutePanels() {
               </p>
               <p className="rpanel__text">{r.text}</p>
               <ButtonLink
-                href={r.cta.kind === "whatsapp" ? whatsappLink(waMessages.coffee) : r.cta.href}
+                href={r.cta.kind === "whatsapp" ? whatsappLink(waMessages.coffee) : local ? r.cta.href.replace("/build-your-room", "") : r.cta.href}
                 variant={r.cta.kind === "whatsapp" ? "whatsapp" : "primary"}
                 className="btn--sm"
                 arrow

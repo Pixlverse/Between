@@ -1,7 +1,14 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { pages, site } from "@/lib/site";
+
+const updated = "2026-12-14";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Add the Team, What we do, Work and Build your room pages here as they are built.
-  return [{ url: site.url, lastModified: "2026-12-14", changeFrequency: "monthly", priority: 1 }];
+  return [
+    { url: site.url, lastModified: updated, changeFrequency: "monthly", priority: 1 },
+    { url: `${site.url}${pages.what}`, lastModified: updated, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${site.url}${pages.build}`, lastModified: updated, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${site.url}${pages.team}`, lastModified: updated, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}${pages.work}`, lastModified: updated, changeFrequency: "monthly", priority: 0.8 },
+  ];
 }

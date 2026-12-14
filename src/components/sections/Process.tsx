@@ -32,7 +32,6 @@ export function Process() {
     <section className="dial-sec section--light" id="how-we-work" ref={ref}>
       <div className="dial-sec__pin">
         <div className="dial-sec__bg" aria-hidden="true">
-          <span className="dial-sec__grid-dots" />
           <span className="dial-sec__glow" />
         </div>
         <div className="container dial-sec__grid">
@@ -48,6 +47,12 @@ export function Process() {
           </div>
 
           <div className="dial">
+            <motion.div className="dial__field" style={{ ["--turn" as string]: turnVar }} aria-hidden="true">
+              <span className="dial__rays" />
+              <span className="dial__ripple" />
+              <span className="dial__ripple" />
+              <span className="dial__ripple" />
+            </motion.div>
             <motion.div className="dial__disc" style={{ ["--sweep" as string]: sweep }} aria-hidden="true">
               <span className="dial__orbit dial__orbit--1" />
               <span className="dial__orbit dial__orbit--2" />

@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/pages/JsonLd";
 import { AiSearch } from "@/components/sections/AiSearch";
 import { Beyond } from "@/components/sections/Beyond";
 import { Collective } from "@/components/sections/Collective";
@@ -12,10 +13,13 @@ import { Routes } from "@/components/sections/Routes";
 import { Services } from "@/components/sections/Services";
 import { Team } from "@/components/sections/Team";
 import { Work } from "@/components/sections/Work";
+import { faqs } from "@/content/home";
+import { faqSchema } from "@/lib/schema";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqSchema("/", faqs)} />
       <main id="main">
         <Hero />
         <Gap />

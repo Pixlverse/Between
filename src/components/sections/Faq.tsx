@@ -3,20 +3,32 @@
 import Image from "next/image";
 import { motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { faqs } from "@/content/home";
+import { faqs as homeFaqs } from "@/content/home";
 import { BrandName } from "@/components/ui/Logo";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 type Lenis = { scrollTo: (t: HTMLElement, o?: { offset?: number }) => void };
 
+export type FaqItem = { q: string; a: string };
+
+/** "What is between global?" is set with the brand's own type. */
+function Question({ q }: { q: string }) {
+  if (q === "What is between global?")
+    return (
+      <>
+        What is <BrandName />?
+      </>
+    );
+  return <>{q}</>;
+}
+
 /** One question and its answer, as an exchange: the question arrives, we type, the answer lands. */
-function Exchange({ i, onSeen }: { i: number; onSeen: (i: number) => void }) {
+function Exchange({ f, i, onSeen }: { f: FaqItem; i: number; onSeen: (i: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, amount: 0.55 });
   const current = useInView(ref, { amount: 0.6 });
   const [typing, setTyping] = useState(true);
-  const f = faqs[i];
 
   useEffect(() => {
     if (!seen) return;
@@ -37,13 +49,7 @@ function Exchange({ i, onSeen }: { i: number; onSeen: (i: number) => void }) {
         animate={seen ? { opacity: 1, x: 0, scale: 1 } : undefined}
         transition={{ duration: 0.55, ease: EASE }}
       >
-        {i === 0 ? (
-          <>
-            What is <BrandName />?
-          </>
-        ) : (
-          f.q
-        )}
+        <Question q={f.q} />
       </motion.h3>
       <div className="xch__a">
         <motion.span
@@ -76,7 +82,7 @@ function Exchange({ i, onSeen }: { i: number; onSeen: (i: number) => void }) {
  * The FAQ as a conversation. Questions down the side jump to their exchange; each exchange
  * plays once as it scrolls in. Every answer is in the HTML from the start, for search engines.
  */
-export function Faq() {
+export function Faq({ items = homeFaqs }: { items?: FaqItem[] }) {
   const [current, setCurrent] = useState(0);
   const go = (i: number) => {
     const el = document.getElementById(`faq-${i}`);
@@ -90,11 +96,13 @@ export function Faq() {
     <div className="faqx">
       <nav className="faqx__index" aria-label="Questions">
         <ol>
-          {faqs.map((f, i) => (
+          {items.map((f, i) => (
             <li key={f.q}>
               <button type="button" className={current === i ? "is-on" : ""} onClick={() => go(i)}>
                 <span className="faqx__n">{String(i + 1).padStart(2, "0")}</span>
-                <span>{i === 0 ? <>What is <BrandName />?</> : f.q}</span>
+                <span>
+                  <Question q={f.q} />
+                </span>
               </button>
             </li>
           ))}
@@ -106,8 +114,8 @@ export function Faq() {
           <BrandName />
           <span className="faqx__online" />
         </div>
-        {faqs.map((f, i) => (
-          <Exchange key={f.q} i={i} onSeen={setCurrent} />
+        {items.map((f, i) => (
+          <Exchange key={f.q} f={f} i={i} onSeen={setCurrent} />
         ))}
       </div>
     </div>
