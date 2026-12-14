@@ -1,0 +1,119 @@
+"use client";
+
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { useEffect, useState } from "react";
+import { nav, site, whatsappLink, waMessages } from "@/lib/site";
+import { Logo } from "./Logo";
+import { WhatsAppIcon } from "./icons";
+
+/**
+ * Fixed header: transparent over the hero, a frosted bar once you scroll,
+ * tucked away while scrolling down and back as soon as you scroll up.
+ */
+export function Header() {
+  const { scrollY } = useScroll();
+  const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setSolid(y > 40);
+    setHidden(y > 400 && y > prev && !open);
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", open);
+    if (open) window.__lenis?.stop();
+    else window.__lenis?.start();
+  }, [open]);
+
+  return (
+    <>
+      <motion.header
+        className={`header${solid ? " is-solid" : ""}`}
+        animate={{ y: hidden ? "-110%" : "0%" }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="header__inner container">
+          <a href="#top" className="header__logo" aria-label="between global, back to top">
+            <Logo height={30} priority />
+          </a>
+          <nav className="header__nav" aria-label="Main">
+            {nav.map((item) => (
+              <a key={item.href} href={item.href} className="header__link">
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div className="header__actions">
+            <a href="#build-your-room" className="btn btn--primary btn--sm header__cta">
+              <span className="btn__label">Build your room</span>
+            </a>
+            <a
+              href={whatsappLink(waMessages.general)}
+              className="header__wa"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+            >
+              <WhatsAppIcon size={18} />
+              <span>WhatsApp</span>
+            </a>
+            <button
+              type="button"
+              className={`burger${open ? " is-open" : ""}`}
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+            >
+              <span />
+              <span />
+            </button>
+          </div>
+        </div>
+      </motion.header>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id="mobile-menu"
+            className="menu"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+          >
+            <nav className="menu__nav container" aria-label="Mobile">
+              {[...nav, { label: "Build your room", href: "#build-your-room" }, { label: "Talk to us", href: "#talk" }].map(
+                (item, i) => (
+                  <motion.a
+                    key={item.href + item.label}
+                    href={item.href}
+                    className="menu__link"
+                    onClick={() => setOpen(false)}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {item.label}
+                  </motion.a>
+                ),
+              )}
+              <motion.div
+                className="menu__contact"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.6 }}
+              >
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <a href={site.phones[0].href}>{site.phones[0].label}</a>
+              </motion.div>
+            </nav>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </>
+  );
+}
