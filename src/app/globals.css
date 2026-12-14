@@ -569,7 +569,8 @@ ol {
 .section {
   position: relative;
   padding-block: var(--section-y);
-  overflow: hidden;
+  /* clip, not hidden: hidden would turn each section into a scroll box and break the sticky parts inside */
+  overflow: clip;
 }
 
 .section--tight-top {

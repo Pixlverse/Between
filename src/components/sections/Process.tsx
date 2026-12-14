@@ -21,6 +21,7 @@ export function Process() {
   const turn = useSpring(turnRaw, { stiffness: 70, damping: 20 });
   const turnVar = useTransform(turn, (v) => `${v}deg`);
   const arc = useSpring(useTransform(scrollYProgress, [0.04, 0.96], [1 / N, 1]), { stiffness: 70, damping: 20 });
+  const sweep = useTransform(arc, (v) => `${v * 360}deg`);
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     const i = Math.min(N - 1, Math.max(0, Math.round(((v - 0.04) / 0.92) * (N - 1))));
@@ -30,6 +31,10 @@ export function Process() {
   return (
     <section className="dial-sec section--light" id="how-we-work" ref={ref}>
       <div className="dial-sec__pin">
+        <div className="dial-sec__bg" aria-hidden="true">
+          <span className="dial-sec__grid-dots" />
+          <span className="dial-sec__glow" />
+        </div>
         <div className="container dial-sec__grid">
           <div className="dial-sec__head">
             <Reveal as="p" className="eyebrow" y={16}>
@@ -43,6 +48,11 @@ export function Process() {
           </div>
 
           <div className="dial">
+            <motion.div className="dial__disc" style={{ ["--sweep" as string]: sweep }} aria-hidden="true">
+              <span className="dial__orbit dial__orbit--1" />
+              <span className="dial__orbit dial__orbit--2" />
+              <span className="dial__orbit dial__orbit--3" />
+            </motion.div>
             <svg viewBox="-200 -200 400 400" className="dial__ring" aria-hidden="true">
               <circle r="186" className="dial__track" />
               <motion.circle r="186" className="dial__arc" style={{ pathLength: arc }} transform="rotate(-90)" />
