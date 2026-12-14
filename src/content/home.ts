@@ -1,33 +1,6 @@
 // All homepage copy lives here so it can be edited without touching layout code.
 // " " is a non-breaking space, used to avoid one-word last lines.
 
-/**
- * Hero "Build your room" board: each service brings in the specialists who lead it.
- * Arun (client relations) joins every room as the first call.
- * IDs are team initials (see `team` below).
- */
-export const roomServices = [
-  { label: "Brand and strategy", short: "Brand & strategy", people: ["AV", "SJ"] },
-  { label: "Business consulting", short: "Consulting", people: ["AV", "VK"] },
-  { label: "Digital marketing", short: "Digital marketing", people: ["VK", "LJ"] },
-  { label: "Social media", short: "Social media", people: ["LJ", "SK"] },
-  { label: "Website", short: "Website", people: ["PX", "JM"] },
-  { label: "Search · SEO, AEO, GEO", short: "SEO · AEO · GEO", people: ["VK", "PX"] },
-  { label: "Content", short: "Content", people: ["SK"] },
-  { label: "Design, photo and video", short: "Design & video", people: ["JM"] },
-];
-
-export const roomAlwaysIn = "AR";
-
-/** The conversation that floats beside the core of the hero installation. */
-export const roomChat = [
-  { from: "You", text: "Leads are down this week. Why?", mine: true },
-  { from: "AV", text: "Found it. The new offer is confusing. Fix ready Friday." },
-  { from: "LJ", text: "Old ad paused. New one goes live tonight." },
-  { from: "You", text: "Call at 4?", mine: true },
-  { from: "AR", text: "Booked. The whole room will be there." },
-];
-
 export const gapCards = [
   { from: "idea", to: "impact", text: "You have the idea. We make it land.", tilt: -1.6 },
   { from: "brand", to: "buyer", text: "You know who you are. We make sure they see it.", tilt: 1.2 },

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowIcon } from "./icons";
 import { SiteLink } from "./SiteLink";
 
-type Variant = "primary" | "ghost" | "dark" | "whatsapp";
+type Variant = "primary" | "ghost" | "outline" | "dark" | "whatsapp";
 
 /** Link styled as a button. External links open in a new tab; site paths navigate without a reload. */
 export function ButtonLink({

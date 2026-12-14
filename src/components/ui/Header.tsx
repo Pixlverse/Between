@@ -37,16 +37,19 @@ export function Header() {
     else window.__lenis?.start();
   }, [open]);
 
+  // over the homepage's light hero, until the bar turns solid
+  const light = path === "/" && !solid && !open;
+
   return (
     <>
       <motion.header
-        className={`header${solid ? " is-solid" : ""}`}
+        className={`header${solid ? " is-solid" : ""}${light ? " is-light" : ""}`}
         animate={{ y: hidden ? "-110%" : "0%" }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="header__inner container">
           <SiteLink href="/" className="header__logo" aria-label="between global, home">
-            <Logo height={30} priority />
+            <Logo height={30} priority tone={light ? "slate" : "light"} />
           </SiteLink>
           <nav className="header__nav" aria-label="Main">
             {nav.map((item) => (
