@@ -1,96 +1,73 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
-import { useRef, useState } from "react";
+import { motion } from "motion/react";
 import { Reveal, SplitHeading } from "@/components/motion/Reveal";
 import { process } from "@/content/home";
 
-const N = process.length;
-const STEP = 360 / N;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * How we work, as a dial. On wide screens the section pins and scrolling turns the dial one
- * step at a time; the current step sits at the top and its detail fills the centre.
- * On phones the same list reads as a simple timeline.
+ * How we work, as six steps on a grid. Each number rises out of the dark as the grid comes in,
+ * the lines draw out from where they cross, and a light sits at each crossing.
  */
 export function Process() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const [active, setActive] = useState(0);
-  const turnRaw = useTransform(scrollYProgress, [0.04, 0.96], [0, -(N - 1) * STEP]);
-  const turn = useSpring(turnRaw, { stiffness: 70, damping: 20 });
-  const turnVar = useTransform(turn, (v) => `${v}deg`);
-  const arc = useSpring(useTransform(scrollYProgress, [0.04, 0.96], [1 / N, 1]), { stiffness: 70, damping: 20 });
-  const sweep = useTransform(arc, (v) => `${v * 360}deg`);
-
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    const i = Math.min(N - 1, Math.max(0, Math.round(((v - 0.04) / 0.92) * (N - 1))));
-    setActive((cur) => (cur === i ? cur : i));
-  });
-
   return (
-    <section className="dial-sec section--light" id="how-we-work" ref={ref}>
-      <div className="dial-sec__pin">
-        <div className="dial-sec__bg" aria-hidden="true">
-          <span className="dial-sec__glow" />
-        </div>
-        <div className="container dial-sec__grid">
-          <div className="dial-sec__head">
-            <Reveal as="p" className="eyebrow" y={16}>
+    <section className="section steps-sec" id="how-we-work">
+      <div className="container">
+        <div className="steps-sec__head">
+          <div>
+            <Reveal as="p" className="eyebrow eyebrow--accent" y={16}>
               How we work
             </Reveal>
             <SplitHeading text="One team. One plan. One price." className="h-section" />
-            <p className="dial-sec__count" aria-hidden="true">
-              <span className="dial-sec__now">{String(active + 1).padStart(2, "0")}</span>
-              <span> / {String(N).padStart(2, "0")}</span>
-            </p>
-          </div>
-
-          <div className="dial">
-            <motion.div className="dial__field" style={{ ["--turn" as string]: turnVar }} aria-hidden="true">
-              <span className="dial__rays" />
-              <span className="dial__ripple" />
-              <span className="dial__ripple" />
-              <span className="dial__ripple" />
-            </motion.div>
-            <motion.div className="dial__disc" style={{ ["--sweep" as string]: sweep }} aria-hidden="true">
-              <span className="dial__orbit dial__orbit--1" />
-              <span className="dial__orbit dial__orbit--2" />
-              <span className="dial__orbit dial__orbit--3" />
-            </motion.div>
-            <svg viewBox="-200 -200 400 400" className="dial__ring" aria-hidden="true">
-              <circle r="186" className="dial__track" />
-              <motion.circle r="186" className="dial__arc" style={{ pathLength: arc }} transform="rotate(-90)" />
-            </svg>
-            <motion.div className="dial__face" style={{ ["--turn" as string]: turnVar }} aria-hidden="true">
-              <svg viewBox="-200 -200 400 400" className="dial__ticks">
-                {Array.from({ length: 72 }, (_, i) => (
-                  <line key={i} y1={-176} y2={i % 12 === 0 ? -160 : -168} transform={`rotate(${i * 5})`} className="dial__tick" />
-                ))}
-              </svg>
-              {process.map((s, i) => (
-                <span
-                  key={s.title}
-                  className={`dial__label${i === active ? " is-on" : ""}${s.accent ? " is-accent" : ""}`}
-                  style={{ ["--a" as string]: `${i * STEP}deg` }}
-                >
-                  <span>{s.title}</span>
-                </span>
-              ))}
-            </motion.div>
-            <span className="dial__pointer" aria-hidden="true" />
-
-            <ol className="dial__steps">
-              {process.map((s, i) => (
-                <li key={s.title} className={`dstep${i === active ? " is-on" : ""}${s.accent ? " is-accent" : ""}`}>
-                  <span className="dstep__num">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="dstep__title">{s.title}</h3>
-                  <p className="dstep__text">{s.text}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
+
+        <motion.ol className="steps" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
+          <motion.span
+            className="steps__line steps__line--h"
+            aria-hidden="true"
+            variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.4, ease: EASE } } }}
+          />
+          {[1, 2].map((k) => (
+            <motion.span
+              key={k}
+              className={`steps__line steps__line--v steps__line--v${k}`}
+              aria-hidden="true"
+              variants={{ hidden: { scaleY: 0 }, show: { scaleY: 1, transition: { duration: 1.2, delay: 0.2, ease: EASE } } }}
+            />
+          ))}
+          {[33.333, 66.666].map((x) => (
+            <span key={x} className="steps__node" style={{ left: `${x}%` }} aria-hidden="true" />
+          ))}
+
+          {process.map((s, i) => (
+            <li key={s.title} className={`step${s.accent ? " is-accent" : ""}`}>
+              <span className="step__mask" aria-hidden="true" style={{ overflow: "hidden", display: "block" }}>
+                <motion.span
+                  className="step__num"
+                  style={{ display: "block" }}
+                  variants={{
+                    hidden: { y: "100%", opacity: 0 },
+                    show: { y: "0%", opacity: 1, transition: { duration: 1, delay: 0.3 + i * 0.1, ease: EASE } },
+                  }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </motion.span>
+              </span>
+              <motion.div
+                className="step__copy"
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.5 + i * 0.1, ease: EASE } },
+                }}
+              >
+                <h3 className="step__title">{s.title}</h3>
+                <p className="step__text">{s.text}</p>
+              </motion.div>
+            </li>
+          ))}
+        </motion.ol>
       </div>
     </section>
   );

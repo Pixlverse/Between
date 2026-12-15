@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { Reveal, SplitHeading } from "@/components/motion/Reveal";
 import { Dot } from "@/components/sections/SectionHead";
+import { FounderWall } from "./FounderWall";
 import { RoundTable } from "./RoundTable";
 
-/** The top of every inner page: eyebrow, title and lead on the left, the round table on the right. */
+/** The top of every inner page: eyebrow, title and lead on the left, the round table (or the founder wall) on the right. */
 export function PageHero({
   eyebrow,
   title,
@@ -17,7 +18,7 @@ export function PageHero({
   accent?: string[];
   lead: ReactNode;
   children?: ReactNode;
-  table?: "people" | "projects" | "fill";
+  table?: "people" | "projects" | "fill" | "wall";
 }) {
   return (
     <section className="phero" id="top">
@@ -38,7 +39,7 @@ export function PageHero({
             </Reveal>
           ) : null}
         </div>
-        <RoundTable mode={table} />
+        {table === "wall" ? <FounderWall /> : <RoundTable mode={table} />}
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useInView } from "motion/react";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PixelWipe, Portrait, Scramble } from "@/components/sections/TeamIndex";
 import type { TeamMember } from "@/content/home";
@@ -22,7 +23,13 @@ function Entry({ p, i, on, onActive }: { p: Person; i: number; on: boolean; onAc
       <header className="dentry__head">
         <span className="dentry__num">{String(i + 1).padStart(2, "0")}</span>
         <div>
-          <h3 className="dentry__name">{p.name}</h3>
+          <h3 className="dentry__name">
+            {p.logo ? (
+              <Image src="/brand/pixlverse-dark.png" alt={p.name} width={800} height={203} className="dentry__logo" />
+            ) : (
+              p.name
+            )}
+          </h3>
           <p className="dentry__role">{p.role}</p>
         </div>
         {p.link ? (

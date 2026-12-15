@@ -1,7 +1,38 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, type MotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
+
+const COLS = 9;
+const ROWS = 3;
+
+/** One square of the trail: it appears once the word has slid past its spot. */
+function TrailSq({ p, col, row }: { p: MotionValue<number>; col: number; row: number }) {
+  // col 0 is at the outer edge, the last one next to the word
+  const at = (col / COLS) * 0.75;
+  const near = (col + 1) / COLS;
+  const peak = near * (row === 1 ? 1 : 0.55);
+  const opacity = useTransform(p, [at, at + 0.12], [0, peak]);
+  const scale = useTransform(p, [at, at + 0.12], [0.2, 0.45 + near * 0.55]);
+  return (
+    <motion.i style={{ opacity, scale, ["--c" as string]: col }}>
+      <b />
+    </motion.i>
+  );
+}
+
+/** The squares the words leave behind as they travel in, rippling inward once they meet. */
+function Trail({ p, side }: { p: MotionValue<number>; side: "l" | "r" }) {
+  return (
+    <span className={`pair__trail pair__trail--${side}`} aria-hidden="true">
+      {Array.from({ length: ROWS * COLS }, (_, k) => {
+        const row = Math.floor(k / COLS);
+        const col = k % COLS;
+        return <TrailSq key={k} p={p} col={col} row={row} />;
+      })}
+    </span>
+  );
+}
 
 /**
  * "We close the gap", literally: the two words start far apart and slide together as the row
@@ -22,6 +53,8 @@ export function GapPair({ from, to, text, index }: { from: string; to: string; t
 
   return (
     <li className="pair" ref={ref}>
+      <Trail p={p} side="l" />
+      <Trail p={p} side="r" />
       <p className="pair__words" aria-label={`${from} to ${to}`}>
         <motion.span className="pair__from" style={{ x: left }} aria-hidden="true">
           {from}

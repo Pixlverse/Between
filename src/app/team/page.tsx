@@ -38,6 +38,7 @@ export default function TeamPage() {
       <JsonLd data={pageSchema({ path: pages.team, name: "The team", description })} />
       <main id="main">
         <PageHero
+          table="wall"
           eyebrow={t.eyebrow}
           title={"Eight founders.\nOne team\nfor you."}
           accent={["you."]}

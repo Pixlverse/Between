@@ -127,6 +127,7 @@
 }
 
 .pair {
+  position: relative;
   padding-block: clamp(28px, 4vw, 60px);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
@@ -137,7 +138,7 @@
   justify-content: center;
   align-items: center;
   gap: clamp(14px, 2vw, 32px);
-  font-size: clamp(40px, 6.2vw, 100px);
+  font-size: clamp(32px, 4vw, 60px);
   font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 0.92;
@@ -177,6 +178,62 @@
   height: 2px;
   margin-top: -1px;
   background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 16px);
+}
+
+/* the trail of squares the words leave behind on each side */
+.pair__trail {
+  position: absolute;
+  top: 50%;
+  width: 26%;
+  height: 54px;
+  translate: 0 -50%;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  pointer-events: none;
+}
+
+.pair__trail--l {
+  left: var(--gutter);
+}
+
+/* mirrored, so its first column is at the outer edge too */
+.pair__trail--r {
+  right: var(--gutter);
+  scale: -1 1;
+}
+
+.pair__trail i {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.pair__trail b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 24%;
+  background: var(--ink);
+  /* a slow ripple running inward, column by column */
+  animation: trail-ripple 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--c) * 0.16s);
+}
+
+.pair__trail--r b {
+  background: var(--accent);
+}
+
+@keyframes trail-ripple {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: scale(0.45) rotate(45deg);
+  }
 }
 
 .pair__text {
@@ -234,7 +291,7 @@
 }
 
 .pillar__title {
-  font-size: clamp(30px, 4vw, 60px);
+  font-size: clamp(24px, 2.5vw, 36px);
   font-weight: 700;
   letter-spacing: -0.058em;
   line-height: 0.95;
@@ -277,7 +334,7 @@
 }
 
 .tally__value {
-  font-size: clamp(52px, 6.4vw, 104px);
+  font-size: clamp(40px, 4vw, 58px);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 1;
@@ -432,7 +489,7 @@
 }
 
 .compare__title {
-  font-size: clamp(46px, 6.4vw, 100px);
+  font-size: clamp(32px, 3.6vw, 52px);
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 0.95;
@@ -530,7 +587,7 @@
 }
 
 .trow__name {
-  font-size: clamp(26px, 3.3vw, 50px);
+  font-size: clamp(22px, 2.2vw, 32px);
   font-weight: 700;
   letter-spacing: -0.048em;
   line-height: 1.05;
@@ -556,6 +613,24 @@
   background: var(--accent);
   transform: scale(0) rotate(-90deg);
   transition: transform 0.5s var(--ease);
+}
+
+/* a studio shows its wordmark instead of a typed name */
+.trow__logo {
+  display: block;
+  width: auto;
+  height: 1em;
+  margin-block: 0.06em 0;
+  opacity: 0.38;
+  transition: opacity 0.35s;
+}
+
+.trow__head:hover .trow__logo {
+  opacity: 0.6;
+}
+
+.trow.is-on .trow__logo {
+  opacity: 1;
 }
 
 .trow__head:hover .trow__name {
@@ -694,7 +769,7 @@
 
 .portrait__initials {
   position: relative;
-  font-size: clamp(110px, 13vw, 210px);
+  font-size: clamp(72px, 8vw, 128px);
   font-weight: 700;
   letter-spacing: -0.07em;
   line-height: 1;
@@ -765,7 +840,7 @@
 }
 
 .tstage__stats dd {
-  font-size: clamp(30px, 3vw, 46px);
+  font-size: clamp(24px, 2.2vw, 32px);
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1.05;
@@ -833,7 +908,7 @@
 }
 
 .bx__title {
-  font-size: clamp(40px, 5vw, 78px);
+  font-size: clamp(30px, 3.2vw, 46px);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 1;
@@ -868,7 +943,7 @@
 }
 
 .bx__num {
-  font-size: clamp(110px, 12vw, 196px);
+  font-size: clamp(72px, 8vw, 120px);
   font-weight: 700;
   letter-spacing: -0.07em;
   line-height: 0.8;
@@ -959,7 +1034,7 @@
 .doors {
   display: flex;
   gap: 16px;
-  height: clamp(440px, 38vw, 560px);
+  height: clamp(380px, 32vw, 460px);
 }
 
 .door {
@@ -1055,7 +1130,7 @@
 }
 
 .door__title {
-  font-size: clamp(36px, 4.6vw, 72px);
+  font-size: clamp(28px, 3vw, 44px);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 0.98;
@@ -1134,7 +1209,7 @@
 }
 
 .srow__title {
-  font-size: clamp(26px, 3.4vw, 52px);
+  font-size: clamp(22px, 2.3vw, 34px);
   font-weight: 700;
   letter-spacing: -0.048em;
   line-height: 1.04;
@@ -2011,306 +2086,147 @@
   margin-top: clamp(32px, 4vw, 56px);
 }
 
-/* ---------- How we work: the dial ---------- */
+/* ---------- How we work: six steps, numbers rising out of the dark ---------- */
 
-.dial-sec {
+.steps-sec {
   position: relative;
-  height: 340svh;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.dial-sec__pin {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  display: flex;
-  align-items: center;
   overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(75, 163, 236, 0.14), transparent 70%),
+    linear-gradient(180deg, #121722, #0b0e15);
+  color: var(--paper);
 }
 
-/* atmosphere: a soft blue light behind the dial */
-.dial-sec__bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.steps-sec__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: clamp(40px, 5vw, 72px);
 }
 
-.dial-sec__glow {
-  position: absolute;
-  left: 70%;
-  top: 50%;
-  width: min(900px, 70vw);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(75, 163, 236, 0.22), rgba(75, 163, 236, 0.06) 45%, transparent 68%);
-}
-
-.dial-sec__grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-.dial-sec__head {
+.steps-sec__head > div {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-.dial-sec__count {
-  margin-top: 16px;
-  font-size: clamp(64px, 8vw, 132px);
-  font-weight: 700;
-  letter-spacing: -0.065em;
-  line-height: 1;
-  color: #c4cad3;
-  font-variant-numeric: tabular-nums;
-}
-
-.dial-sec__now {
-  color: var(--ink);
-}
-
-.dial {
+.steps {
   position: relative;
-  isolation: isolate;
-  width: min(580px, 44vw, 76svh);
-  aspect-ratio: 1;
-  justify-self: center;
-  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
 }
 
-/* behind the dial: light rays that turn with it, and rings that ripple outwards from its centre */
-.dial__field {
+/* the cross lines: one across the middle, two down between the columns */
+.steps__line {
   position: absolute;
-  inset: -75%;
-  z-index: -1;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(circle, #000 22%, transparent 62%);
-  mask-image: radial-gradient(circle, #000 22%, transparent 62%);
+  background: linear-gradient(90deg, transparent, rgba(140, 185, 240, 0.4), transparent);
 }
 
-.dial__rays {
+.steps__line--h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+
+.steps__line--v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(140, 185, 240, 0.4), transparent);
+}
+
+.steps__line--v1 {
+  left: 33.333%;
+}
+
+.steps__line--v2 {
+  left: 66.666%;
+}
+
+/* a glow where the lines cross */
+.steps__node {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
-  background: repeating-conic-gradient(
-    from 0deg,
-    rgba(75, 163, 236, 0.13) 0deg 1.2deg,
-    transparent 1.2deg 15deg,
-    rgba(27, 33, 48, 0.05) 15deg 15.6deg,
-    transparent 15.6deg 30deg
-  );
-  transform: rotate(calc(var(--turn) * -0.5));
+  background: #cfe5fb;
+  box-shadow:
+    0 0 14px 3px rgba(75, 163, 236, 0.9),
+    0 0 60px 14px rgba(75, 163, 236, 0.25);
+  animation: node-pulse 3s ease-in-out infinite alternate;
 }
 
-.dial__ripple {
-  position: absolute;
-  inset: 32%;
-  border-radius: 50%;
-  border: 1.5px solid rgba(75, 163, 236, 0.35);
-  animation: dial-ripple 7.5s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-}
-
-.dial__ripple:nth-of-type(3) {
-  animation-delay: 2.5s;
-}
-
-.dial__ripple:nth-of-type(4) {
-  animation-delay: 5s;
-}
-
-@keyframes dial-ripple {
+@keyframes node-pulse {
   from {
-    transform: scale(0.85);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
+    opacity: 0.5;
   }
   to {
-    transform: scale(2.6);
-    opacity: 0;
+    opacity: 1;
   }
 }
 
-/* the instrument itself: a raised disc, rings inside it, and a light sweep that follows progress */
-.dial__disc {
-  position: absolute;
-  inset: 4.5%;
-  border-radius: 50%;
-  background:
-    conic-gradient(from 0deg, rgba(75, 163, 236, 0.16) var(--sweep), transparent 0),
-    radial-gradient(circle at 50% 35%, #fff, #f4f6f9 70%);
-  box-shadow:
-    0 50px 90px -40px rgba(27, 33, 48, 0.35),
-    0 0 0 1px rgba(27, 33, 48, 0.05),
-    inset 0 2px 0 #fff,
-    inset 0 -18px 40px -20px rgba(27, 33, 48, 0.12);
+.step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 1.6vw, 24px);
+  padding: clamp(28px, 3.4vw, 52px) clamp(18px, 2.4vw, 36px);
+  min-height: 240px;
 }
 
-.dial__orbit {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px dashed rgba(27, 33, 48, 0.12);
-}
-
-.dial__orbit--1 {
-  inset: 18%;
-  animation: spin 60s linear infinite;
-}
-
-.dial__orbit--2 {
-  inset: 25%;
-  border-style: solid;
-  border-color: rgba(75, 163, 236, 0.18);
-  background: radial-gradient(circle, #fff 40%, rgba(255, 255, 255, 0) 72%);
-}
-
-/* a small square travelling the outer orbit */
-.dial__orbit--1::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -5px;
-  width: 9px;
-  height: 9px;
-  margin-left: -4.5px;
-  border-radius: 22%;
-  background: var(--accent);
-}
-
-.dial__orbit--3 {
-  inset: 10%;
-  border-color: rgba(27, 33, 48, 0.06);
-  border-style: solid;
-  animation: spin 90s linear infinite reverse;
-}
-
-.dial__ring,
-.dial__face,
-.dial__ticks {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.dial__ticks {
-  transform: rotate(var(--turn));
-}
-
-.dial__track {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 1.5;
-}
-
-.dial__arc {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.dial__tick {
-  stroke: #c4cad3;
-  stroke-width: 1.5;
-}
-
-.dial__label {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(calc(var(--a) + var(--turn))) translateY(-35cqw)
-    rotate(calc(-1 * (var(--a) + var(--turn))));
-}
-
-.dial__label span {
-  display: inline-block;
-  white-space: nowrap;
-  padding: 6px 11px;
-  border-radius: 999px;
-  font-size: 13px;
+/* the number: tall, blue, fading into the dark at its foot */
+.step__num {
+  flex-shrink: 0;
+  font-size: clamp(72px, 7vw, 108px);
   font-weight: 700;
-  color: #9aa1ae;
-  transition:
-    background-color 0.4s,
-    color 0.4s;
+  letter-spacing: -0.08em;
+  line-height: 0.8;
+  background: linear-gradient(180deg, #7cc0f6 0%, #3a8fdc 45%, rgba(58, 143, 220, 0) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* room for the last digit, which the tight spacing pulls into the mask's edge */
+  padding-right: 0.12em;
+  transition: opacity 0.4s;
 }
 
-.dial__label.is-on span {
-  background: var(--ink);
-  color: var(--paper);
+.step.is-accent .step__num {
+  background-image: linear-gradient(180deg, #b5dcfb 0%, #4ba3ec 45%, rgba(75, 163, 236, 0) 92%);
 }
 
-.dial__label.is-accent.is-on span {
-  background: var(--accent);
-  color: var(--ink);
+/* the window the number rises through; it must not shrink, or it crops the digits */
+.step__mask {
+  flex-shrink: 0;
 }
 
-.dial__pointer {
-  position: absolute;
-  left: 50%;
-  top: 3.5%;
-  width: 14px;
-  height: 14px;
-  border-radius: 22%;
-  background: var(--accent);
-  transform: translate(-50%, -50%) rotate(45deg);
+.step__copy {
+  padding-top: 6px;
 }
 
-.dial__steps {
-  position: absolute;
-  inset: 26%;
-  display: grid;
-  place-items: center;
-  text-align: center;
-}
-
-.dstep {
-  grid-area: 1 / 1;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(18px) scale(0.96);
-  transition:
-    opacity 0.45s,
-    transform 0.6s var(--ease),
-    visibility 0.45s;
-}
-
-.dstep.is-on {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-
-.dstep__num {
-  font-size: 13px;
+.step__title {
+  font-size: clamp(20px, 1.7vw, 24px);
   font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.step.is-accent .step__title {
   color: var(--accent);
 }
 
-.dstep__title {
-  margin-top: 8px;
-  font-size: clamp(24px, 2.8vw, 40px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-}
-
-.dstep.is-accent .dstep__title {
-  color: var(--accent);
-}
-
-.dstep__text {
+.step__text {
   margin-top: 10px;
+  max-width: 230px;
   font-size: 15px;
-  line-height: 1.5;
-  color: var(--muted);
+  line-height: 1.55;
+  color: var(--muted-dark);
 }
 
 /* ---------- Work: every brief forms its own room ---------- */
@@ -2357,7 +2273,7 @@
 
 .proom__stage {
   position: relative;
-  width: min(100%, 70svh);
+  width: min(100%, 58svh);
   aspect-ratio: 1;
   margin-inline: auto;
 }
@@ -2513,7 +2429,7 @@
 }
 
 .proom__count {
-  font-size: clamp(40px, 4vw, 60px);
+  font-size: clamp(32px, 3vw, 44px);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -2591,7 +2507,7 @@
 
 .brief-row__name {
   margin-top: 8px;
-  font-size: clamp(32px, 4vw, 62px);
+  font-size: clamp(26px, 2.6vw, 38px);
   font-weight: 700;
   letter-spacing: -0.052em;
   line-height: 1;
@@ -2712,7 +2628,7 @@
 
 .firsts__big {
   margin-top: 14px;
-  font-size: clamp(88px, 11vw, 170px);
+  font-size: clamp(56px, 6vw, 92px);
   font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 1;
@@ -2801,7 +2717,7 @@
 .rpanels {
   display: flex;
   gap: 12px;
-  height: clamp(440px, 38vw, 540px);
+  height: clamp(380px, 32vw, 460px);
 }
 
 .rpanel {
@@ -2832,7 +2748,7 @@
   position: absolute;
   right: -2%;
   bottom: -16%;
-  font-size: clamp(180px, 20vw, 300px);
+  font-size: clamp(120px, 13vw, 200px);
   font-weight: 700;
   letter-spacing: -0.08em;
   line-height: 1;
@@ -2905,7 +2821,7 @@
 }
 
 .rpanel__icon .rmark {
-  width: clamp(220px, 21vw, 320px);
+  width: clamp(180px, 16vw, 240px);
   max-height: 100%;
 }
 
@@ -3100,7 +3016,7 @@
 }
 
 .rpanel__title {
-  font-size: clamp(30px, 3vw, 46px);
+  font-size: clamp(24px, 2.2vw, 32px);
   font-weight: 700;
   letter-spacing: -0.048em;
   line-height: 1.04;
@@ -3119,6 +3035,94 @@
 
 .rpanel--dark .rpanel__text {
   color: var(--muted-dark);
+}
+
+/* each route has its own colour, so the row reads as four different doors, not four white cards */
+.rpanel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1.5px);
+  background-size: 14px 14px;
+  opacity: 0.09;
+  -webkit-mask-image: radial-gradient(120% 80% at 100% 0%, #000, transparent 70%);
+  mask-image: radial-gradient(120% 80% at 100% 0%, #000, transparent 70%);
+}
+
+/* A: the brand blue */
+.rpanel--a {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(255, 255, 255, 0.22), transparent 60%),
+    linear-gradient(160deg, #5aaef0, #2f86d4);
+  color: var(--white);
+}
+
+/* B: a cool blue-grey */
+.rpanel--b {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(75, 163, 236, 0.22), transparent 60%),
+    linear-gradient(160deg, #dbe6f3, #c4d3e6);
+  color: var(--ink);
+}
+
+/* C: ink (already dark) gets a blue glow */
+.rpanel--c {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(75, 163, 236, 0.3), transparent 60%),
+    linear-gradient(160deg, #232a3a, var(--ink));
+}
+
+/* D: deep slate */
+.rpanel--d {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(140, 185, 240, 0.25), transparent 60%),
+    linear-gradient(160deg, #3b4d6b, #26334a);
+  color: var(--white);
+}
+
+.rpanel--a .rpanel__route,
+.rpanel--d .rpanel__route {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.rpanel--a .rpanel__text,
+.rpanel--d .rpanel__text {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.rpanel--b .rpanel__text {
+  color: #4a5568;
+}
+
+.rpanel--a .rpanel__letter,
+.rpanel--a.is-open .rpanel__letter {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.rpanel--b .rpanel__letter {
+  color: rgba(27, 33, 48, 0.08);
+}
+
+.rpanel--d .rpanel__letter,
+.rpanel--d.is-open .rpanel__letter {
+  color: rgba(255, 255, 255, 0.1);
+}
+
+.rpanel--a .rmark,
+.rpanel--d .rmark {
+  color: var(--white);
+}
+
+/* on the blue panel the mark's blue parts turn ink */
+.rpanel--a .rmark__sq--accent,
+.rpanel--a .rmark__sq--us {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.rpanel--a .rmark__dot {
+  fill: var(--ink);
 }
 
 /* ---------- FAQ: a conversation ---------- */
@@ -3381,7 +3385,7 @@
 }
 
 .cfield__label {
-  font-size: clamp(26px, 2.8vw, 42px);
+  font-size: clamp(22px, 2vw, 30px);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.08;
@@ -3594,71 +3598,25 @@
     display: none;
   }
 
-  /* process: a simple timeline */
-  .dial-sec {
-    height: auto;
-    padding-block: var(--section-y);
-  }
-
-  .dial-sec__pin {
-    position: static;
-    height: auto;
-    overflow: visible;
-  }
-
-  .dial-sec__grid {
+  /* process: one column, numbers beside each step */
+  .steps {
     grid-template-columns: 1fr;
-    gap: 32px;
   }
 
-  .dial-sec__count,
-  .dial-sec__bg,
-  .dial__field,
-  .dial__disc,
-  .dial__ring,
-  .dial__face,
-  .dial__pointer {
+  .steps__line,
+  .steps__node {
     display: none;
   }
 
-  .dial {
-    width: 100%;
-    aspect-ratio: auto;
+  .step {
+    min-height: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-dark);
   }
 
-  .dial__steps {
-    position: static;
-    display: block;
-    text-align: left;
-    border-left: 2px solid var(--line);
-  }
-
-  .dstep {
-    position: relative;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    padding: 12px 0 12px 22px;
-  }
-
-  .dstep::before {
-    content: "";
-    position: absolute;
-    left: -7px;
-    top: 18px;
-    width: 12px;
-    height: 12px;
-    border-radius: 22%;
-    background: var(--line);
-    transition: background-color 0.4s;
-  }
-
-  .dstep.is-on::before {
-    background: var(--accent);
-  }
-
-  .dstep__title {
-    font-size: 24px;
+  .step__num {
+    font-size: 72px;
+    width: 92px;
   }
 
   /* work: the room shrinks to a strip pinned above the list */
@@ -3725,7 +3683,7 @@
   }
 
   .rpanel__letter {
-    font-size: 160px;
+    font-size: 120px;
     bottom: -12%;
   }
 
@@ -3743,6 +3701,10 @@
 }
 
 @media (max-width: 760px) {
+  .pair__trail {
+    display: none;
+  }
+
   .doors {
     flex-direction: column;
     height: auto;
@@ -3808,10 +3770,10 @@
 
 @media (max-width: 480px) {
   .tally__value {
-    font-size: 48px;
+    font-size: 40px;
   }
 
   .pair__words {
-    font-size: clamp(36px, 11vw, 56px);
+    font-size: clamp(28px, 8vw, 40px);
   }
 }

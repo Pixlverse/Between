@@ -21,7 +21,7 @@ export function RoutePanels({ local = false }: { local?: boolean }) {
         return (
           <motion.article
             key={r.route}
-            className={`rpanel${on ? " is-open" : ""}${r.dark ? " rpanel--dark" : ""}`}
+            className={`rpanel rpanel--${r.route.slice(-1).toLowerCase()}${on ? " is-open" : ""}${r.dark ? " rpanel--dark" : ""}`}
             onMouseEnter={() => setOpen(i)}
             onFocus={() => setOpen(i)}
             onClick={() => setOpen(i)}

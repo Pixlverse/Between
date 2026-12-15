@@ -1,36 +1,30 @@
+import { Sparks } from "@/components/fx/Sparks";
 import { Reveal, SplitHeading } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { pages, whatsappLink, waMessages } from "@/lib/site";
 
-/** A blue band that closes a page: one line, one promise, two ways to act. A ribbon of the logo's square runs behind it. */
+/**
+ * The close of a page: a light rising from below onto one glowing button, with small lights
+ * drifting up through it. One line, one promise, two ways to act.
+ */
 export function CtaBand({ title, text }: { title: string; text: string }) {
   return (
     <section className="ctaband">
-      <div className="ctaband__ribbon" aria-hidden="true">
-        <div>
-          {Array.from({ length: 2 }, (_, k) => (
-            <span key={k}>
-              {Array.from({ length: 6 }, (_, i) => (
-                <b key={i}>
-                  Build your room <i />
-                </b>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
+      <span className="ctaband__beam" aria-hidden="true" />
+      <span className="ctaband__pool" aria-hidden="true" />
+      <Sparks count={34} />
       <div className="container ctaband__inner">
-        <div>
-          <SplitHeading text={title} className="ctaband__title" />
-          <Reveal as="p" className="ctaband__text" delay={0.15}>
-            {text}
-          </Reveal>
-        </div>
+        <SplitHeading text={title} className="ctaband__title" />
+        <Reveal as="p" className="ctaband__text" delay={0.15}>
+          {text}
+        </Reveal>
         <Reveal className="ctaband__actions" delay={0.25}>
-          <ButtonLink href={`${pages.build}#room`} variant="dark" arrow>
-            Build your room
-          </ButtonLink>
-          <ButtonLink href={whatsappLink(waMessages.general)} variant="whatsapp">
+          <span className="glowpill">
+            <ButtonLink href={`${pages.build}#room`} arrow className="glowpill__btn">
+              Build your room
+            </ButtonLink>
+          </span>
+          <ButtonLink href={whatsappLink(waMessages.general)} variant="ghost">
             WhatsApp us
           </ButtonLink>
         </Reveal>

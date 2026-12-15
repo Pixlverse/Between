@@ -10,7 +10,8 @@ import { pages } from "@/lib/site";
  * - "/#id" on the homepage becomes "#id", so it glides there instead of reloading.
  * - "#faq" (a section most pages have) falls back to the homepage's on pages without it.
  * - "/" on the homepage scrolls back to the top.
- * - Other site paths go through Next's Link (prefetched, no full reload); everything else is a plain <a>.
+ * - Other site paths go through Next's Link (prefetched, no full reload).
+ * - Links to other sites (http/https) open in a new tab; mail and phone links stay plain.
  */
 export function SiteLink({ href, ...rest }: Omit<ComponentProps<"a">, "href"> & { href: string }) {
   const path = usePathname();
@@ -20,6 +21,7 @@ export function SiteLink({ href, ...rest }: Omit<ComponentProps<"a">, "href"> & 
   if (to === "#faq" && !PAGES_WITH_FAQ.has(path)) to = "/#faq";
 
   if (to.startsWith("/")) return <Link href={to} {...rest} />;
+  if (/^https?:/.test(to)) return <a href={to} target="_blank" rel="noopener noreferrer" {...rest} />;
   return <a href={to} {...rest} />;
 }
 

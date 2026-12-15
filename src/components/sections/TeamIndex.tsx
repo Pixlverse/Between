@@ -113,7 +113,13 @@ export function TeamIndex({ members }: { members: TeamMember[] }) {
               >
                 <span className="trow__num">{String(i + 1).padStart(2, "0")}</span>
                 <span className="trow__name">
-                  <span className="trow__name-in">{p.name}</span>
+                  <span className="trow__name-in">
+                    {p.logo ? (
+                      <Image src="/brand/pixlverse-dark.png" alt={p.name} width={800} height={203} className="trow__logo" />
+                    ) : (
+                      p.name
+                    )}
+                  </span>
                 </span>
                 <span className="trow__role">{p.role}</span>
               </button>

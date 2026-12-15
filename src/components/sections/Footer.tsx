@@ -74,14 +74,14 @@ export function Footer() {
           </span>
           <span className="foot__credit">
             Built for <BrandName /> by{" "}
-            <a href="https://betweenglobal.com">
+            <a href="https://betweenglobal.com" target="_blank" rel="noopener noreferrer">
               <BrandName />
             </a>{" "}
             ×{" "}
-            <a href="https://pixlverse.in" className="foot__pixlverse" aria-label="Pixlverse">
+            <a href="https://pixlverse.in" className="foot__pixlverse" aria-label="Pixlverse" target="_blank" rel="noopener noreferrer">
               <Image src="/brand/pixlverse-light.png" alt="Pixlverse" width={800} height={203} />
             </a>{" "}
-            × <a href="https://ananthu.in">ananthu.in</a>
+            × <a href="https://ananthu.in" target="_blank" rel="noopener noreferrer">ananthu.in</a>
           </span>
         </div>
       </div>
