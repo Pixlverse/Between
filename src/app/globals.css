@@ -796,6 +796,7 @@ ol {
 .stack {
   width: 100%;
   max-width: 660px;
+  min-width: 0;
   justify-self: end;
 }
 
@@ -1085,7 +1086,8 @@ ol {
 
 @media (max-width: 900px) {
   .hero__inner {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) so the tree's drawn width cannot stretch the column; it is scaled to fit instead */
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     padding-block: 32px 56px;
   }
