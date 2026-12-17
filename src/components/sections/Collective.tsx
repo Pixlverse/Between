@@ -4,20 +4,23 @@ import { Compare } from "./Compare";
 import { PillarRow } from "./PillarRow";
 import { SectionHead } from "./SectionHead";
 
-export function Collective() {
+/** The collective: on the homepage with its heading; on its own page the page hero says it, so `head={false}`. */
+export function Collective({ head = true }: { head?: boolean }) {
   return (
-    <section className="section section--light section--tight-top collective" id="collective">
+    <section className={`section section--light${head ? " section--tight-top" : ""} collective`} id="collective">
       <div className="container">
-        <SectionHead
-          eyebrow="The collective"
-          title={"Not an agency.\nA collective of founders."}
-          note={
-            <>
-              What sets us apart is not the list of services. It is how we are built: independent specialists who form one
-              team around your business, work with you directly, and answer for the&nbsp;result.
-            </>
-          }
-        />
+        {head ? (
+          <SectionHead
+            eyebrow="The collective"
+            title={"Not an agency.\nA collective of founders."}
+            note={
+              <>
+                What sets us apart is not the list of services. It is how we are built: independent specialists who form one
+                team around your business, work with you directly, and answer for the&nbsp;result.
+              </>
+            }
+          />
+        ) : null}
         <ol className="pillars">
           {pillars.map((p, i) => (
             <PillarRow key={p.title} index={i} title={p.title} text={p.text} />

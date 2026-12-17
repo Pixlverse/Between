@@ -40,12 +40,14 @@ export const pages = {
   what: "/what-we-do",
   work: "/work",
   build: "/build-your-room",
+  collective: "/the-collective",
+  beyond: "/beyond-marketing",
 } as const;
 
 export const nav = [
-  { label: "The collective", href: "/#collective" },
+  { label: "The collective", href: pages.collective },
   { label: "The team", href: pages.team },
-  { label: "Beyond marketing", href: "/#beyond" },
+  { label: "Beyond marketing", href: pages.beyond },
   { label: "What we do", href: pages.what },
   { label: "Work", href: pages.work },
   { label: "FAQ", href: "#faq" },
@@ -53,9 +55,9 @@ export const nav = [
 
 export const footerNav = {
   explore: [
-    { label: "The collective", href: "/#collective" },
+    { label: "The collective", href: pages.collective },
     { label: "The team", href: pages.team },
-    { label: "Beyond marketing", href: "/#beyond" },
+    { label: "Beyond marketing", href: pages.beyond },
     { label: "What we do", href: pages.what },
     { label: "Work", href: pages.work },
   ],

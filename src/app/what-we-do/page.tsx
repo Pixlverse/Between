@@ -32,7 +32,7 @@ export default function WhatWeDoPage() {
       <JsonLd data={servicesSchema([...w.core, ...w.around])} />
       <JsonLd data={faqSchema(pages.what, w.faqs)} />
       <main id="main">
-        <PageHero eyebrow={w.eyebrow} title={"From brand to sales,\nplanned as one."} accent={["one."]} lead={w.lead}>
+        <PageHero eyebrow={w.eyebrow} title={"From brand to sales,\nplanned as one."} accent={["one."]} lead={w.lead} table="tree">
           <ButtonLink href={`${pages.build}#room`} arrow>
             Build your room
           </ButtonLink>

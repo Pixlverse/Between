@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Reveal, SplitHeading } from "@/components/motion/Reveal";
 import { FacebookIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/icons";
 import { BrandName, Logo } from "@/components/ui/Logo";
-import { SiteLink } from "@/components/ui/SiteLink";
+import { SiteLink, ToTop } from "@/components/ui/SiteLink";
 import { footerNav, site } from "@/lib/site";
 
 const socials = [
@@ -55,9 +55,9 @@ export function Footer() {
           </nav>
 
           <Reveal className="foot__up-wrap" y={20}>
-            <a href="#top" className="foot__up" aria-label="Back to top">
+            <ToTop className="foot__up" aria-label="Back to top">
               <span aria-hidden="true">↑</span>
-            </a>
+            </ToTop>
           </Reveal>
         </div>
 

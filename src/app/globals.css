@@ -706,9 +706,9 @@ ol {
 
 .hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(40px, 6vw, 100px);
+  gap: clamp(40px, 5vw, 80px);
   min-height: calc(min(100svh, 900px) - var(--header-h));
   padding-block: clamp(32px, 4vw, 56px);
 }
@@ -730,10 +730,31 @@ ol {
 }
 
 .hero__title {
-  font-size: clamp(42px, 5vw, 72px);
+  font-size: clamp(46px, 6.3vw, 92px);
   font-weight: 700;
-  letter-spacing: -0.058em;
+  letter-spacing: -0.06em;
   line-height: 0.95;
+  margin-left: -0.04em;
+}
+
+/* "brief", lit from above, ending in the logo's square for its full stop */
+.hero__title .text-accent {
+  background: linear-gradient(180deg, #d9ecff 0%, #8fc6f6 55%, #5aa8ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.02em;
+}
+
+.hero__title .text-accent::after {
+  content: "";
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.05em;
+  border-radius: 0.03em;
+  background: var(--accent);
+  box-shadow: 0 0 0.3em rgba(75, 163, 236, 0.75);
 }
 
 .hero__title .split-mask {
@@ -742,10 +763,10 @@ ol {
 }
 
 .hero__lead {
-  font-size: clamp(16px, 1.2vw, 18px);
+  font-size: clamp(16px, 1.45vw, 20px);
   line-height: 1.6;
   color: var(--soft-dark);
-  max-width: 500px;
+  max-width: 540px;
 }
 
 .hero__ctas {
@@ -764,31 +785,539 @@ ol {
   background: rgba(27, 33, 48, 0.06);
 }
 
-/* the record, in one quiet line */
+/* the people, and the record, in one quiet line */
 .hero__proof {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  margin-top: 12px;
-  padding-top: 22px;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 28px;
   border-top: 1px solid var(--line-dark);
 }
 
-.hero__proof li {
+.hero__faces {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.hero__faces li {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: -6px;
+  border-radius: 50%;
+  border: 2px solid #121722;
+  background: #2a3244;
+  color: var(--soft-dark);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero__faces li:first-child {
+  margin-left: 0;
+}
+
+.hero__faces li.is-lead {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.hero__proof p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted-dark);
+}
+
+.hero__proof p b {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+/* ---------- Room card: a brief comes in, its room forms ---------- */
+
+.rc {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 540px;
+  padding: 18px 18px 84px;
+  border-radius: 30px;
+  border: 1px solid rgba(140, 180, 230, 0.2);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(165deg, rgba(48, 60, 86, 0.82), rgba(22, 28, 42, 0.9));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 40px 90px -30px rgba(0, 0, 0, 0.7),
+    0 0 80px -20px rgba(75, 163, 236, 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.rc__brief {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(12, 16, 26, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+
+.rc__num {
+  display: block;
+  min-width: 1.15em;
+  font-size: 66px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  background: linear-gradient(180deg, #7cc0f5 0%, #2f78c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rc__brief-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.rc__eyebrow {
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.rc__status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted-dark);
+  white-space: nowrap;
+}
+
+.rc__status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8b04b;
+  animation: rc-pulse 1s ease-in-out infinite alternate;
+}
+
+.rc__status.is-ready::before {
+  background: #3ddc84;
+  box-shadow: 0 0 8px rgba(61, 220, 132, 0.8);
+  animation: none;
+}
+
+@keyframes rc-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+.rc__text {
+  position: relative;
+  margin: 10px 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--paper);
+}
+
+.rc__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin: 0 1px -0.18em;
+  background: var(--accent);
+  animation: rc-blink 0.9s steps(1) infinite;
+}
+
+@keyframes rc-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* the untyped rest holds the line's space, so nothing jumps as it types */
+.rc__ghost {
+  color: transparent;
+}
+
+.rc__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.rc__steps span {
+  position: relative;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.rc__steps span.is-done {
+  background: rgba(75, 163, 236, 0.55);
+}
+
+.rc__steps i {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  animation: rc-fill 7s linear both;
+}
+
+@keyframes rc-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.rc__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.rc__cell {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  justify-content: flex-end;
+  gap: 14px;
+  min-height: 132px;
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(214, 218, 224, 0.42);
+  transition:
+    border-color 0.5s var(--ease),
+    background 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    color 0.5s var(--ease);
 }
 
-.hero__proof b {
-  font-size: 26px;
+.rc__cell b {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.rc__cell.is-wide {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rc__icon {
+  width: 36px;
+  height: 36px;
+  margin-top: auto;
+  color: rgba(124, 192, 245, 0.45);
+  transition: color 0.5s var(--ease);
+}
+
+.rc__icon svg,
+.rc__tile svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rc__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-self: flex-end;
+  max-width: 62%;
+}
+
+.rc__copy small {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: rgba(180, 188, 201, 0.5);
+}
+
+/* the wide cells carry a glass tile with their mark */
+.rc__tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  padding: 24px;
+  border-radius: 20px;
+  rotate: 8deg;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 30px -16px rgba(0, 0, 0, 0.6);
+  color: rgba(124, 192, 245, 0.5);
+  transition:
+    color 0.5s var(--ease),
+    rotate 0.6s var(--ease);
+}
+
+.rc__cell.is-on {
+  border-color: rgba(98, 176, 242, 0.75);
+  background: linear-gradient(160deg, rgba(75, 163, 236, 0.16), rgba(75, 163, 236, 0.05));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(75, 163, 236, 0.2),
+    0 12px 36px -12px rgba(75, 163, 236, 0.55);
+  color: var(--white);
+}
+
+.rc__cell.is-on .rc__icon,
+.rc__cell.is-on .rc__tile {
+  color: var(--accent-soft);
+}
+
+.rc__cell.is-on .rc__tile {
+  rotate: 0deg;
+}
+
+.rc__cell.is-on small {
+  color: var(--muted-dark);
+}
+
+.rc__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px -4px rgba(75, 163, 236, 0.8);
+}
+
+/* the room, on a band laid across the bottom of the card */
+.rc__room {
+  position: absolute;
+  left: -26px;
+  right: 30px;
+  bottom: -18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  rotate: -2deg;
+  background: linear-gradient(100deg, #66b8f6, #3b93dd);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 24px 50px -18px rgba(75, 163, 236, 0.75);
+}
+
+.rc__room-count > span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.rc__room-count b {
+  display: flex;
+  gap: 0.25em;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.04em;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
-.hero__proof span {
+.rc__room-count b > span {
+  display: inline-block;
+  min-width: 0.65em;
+}
+
+.rc__faces {
+  display: flex;
+  min-height: 38px;
+}
+
+.rc__faces li {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-left: -8px;
+  border-radius: 50%;
+  border: 2px solid #5aaef0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rc__faces li:first-child {
+  margin-left: 0;
+}
+
+.rc__price {
+  margin-left: auto;
   font-size: 13px;
-  color: var(--muted-dark);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc__caret,
+  .rc__status::before,
+  .rc__steps i {
+    animation: none;
+  }
+
+  .rc__ghost {
+    color: inherit;
+  }
+}
+
+@media (max-width: 1100px) {
+  .rc__cell {
+    min-height: 116px;
+    padding: 14px 12px 12px;
+  }
+
+  .rc__cell b {
+    font-size: 13.5px;
+  }
+
+  .rc__tile {
+    width: 72px;
+    height: 72px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .rc {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .rc {
+    padding: 12px;
+    border-radius: 24px;
+  }
+
+  .rc__brief {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .rc__num {
+    font-size: 44px;
+  }
+
+  .rc__text {
+    font-size: 15.5px;
+  }
+
+  .rc__grid {
+    gap: 8px;
+  }
+
+  .rc__cell {
+    min-height: 104px;
+    gap: 10px;
+    padding: 12px 10px 10px;
+    border-radius: 14px;
+  }
+
+  .rc__cell b {
+    font-size: 12.5px;
+  }
+
+  .rc__icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .rc__copy {
+    max-width: 100%;
+  }
+
+  .rc__copy small {
+    font-size: 11.5px;
+  }
+
+  .rc__tile {
+    display: none;
+  }
+
+  .rc__badge {
+    top: 8px;
+    right: 8px;
+    padding: 3px 7px;
+    font-size: 9.5px;
+  }
+
+  /* on phones the band sits under the grid instead of over it */
+  .rc {
+    padding-bottom: 0;
+  }
+
+  .rc__room {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 16px -8px -14px;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 12px 16px;
+  }
+
+  .rc__room-count b {
+    font-size: 22px;
+  }
+
+  .rc__faces li {
+    width: 32px;
+    height: 32px;
+    font-size: 10px;
+  }
+
+  .rc__price {
+    font-size: 12px;
+  }
+
+  .hero__proof {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* what we do, as one stack of services, in a glowing frame */

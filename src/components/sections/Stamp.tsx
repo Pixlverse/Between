@@ -12,7 +12,7 @@ export function Stamp({ text, index }: { text: string; index: number }) {
       aria-hidden="true"
       initial={{ scale: 2.2, opacity: 0, rotate: -40 }}
       whileInView={{ scale: 1, opacity: 1, rotate: index ? 10 : -12 }}
-      viewport={{ once: true, amount: 0.8 }}
+      viewport={{ once: true, amount: 0.3 }}
       transition={{ type: "spring", stiffness: 420, damping: 18, delay: 0.2 + index * 0.25 }}
     >
       <svg viewBox="0 0 120 120" className="stamp__spin">

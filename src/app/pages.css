@@ -2241,3 +2241,23 @@ main [id] {
     justify-self: center;
   }
 }
+
+/* on phones the tiles are small: the back keeps just the figure and what it counts */
+@media (max-width: 560px) {
+  .wtile__back {
+    padding: 10px;
+    gap: 2px;
+  }
+
+  .wtile__who {
+    display: none;
+  }
+
+  .wtile__value {
+    font-size: 24px;
+  }
+
+  .wtile__label {
+    font-size: 10.5px;
+  }
+}

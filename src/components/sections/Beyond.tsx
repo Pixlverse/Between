@@ -11,7 +11,7 @@ const items = [...beyond, beyondWhole];
  * Beyond marketing, as a journey: on wide screens the section pins and scrolling down travels
  * sideways through the seven things we look at after the lead. On phones it reads top to bottom.
  */
-export function Beyond() {
+export function Beyond({ intro = true }: { intro?: boolean }) {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const travel = useRef(0);
@@ -51,14 +51,19 @@ export function Beyond() {
       <div className="bx__pin">
         <motion.div className="bx__track" ref={track} style={{ x }}>
           <div className="bx__intro">
-            <Reveal as="p" className="eyebrow eyebrow--accent" y={16}>
-              Beyond marketing
-            </Reveal>
-            <SplitHeading text={"Not just likes and leads. Sales."} className="bx__title" accent={["Sales."]} />
-            <Reveal as="p" className="lead lead--muted-dark" delay={0.15}>
-              Most marketing stops at posts, likes and lead counts. We think from inside your business, as consultants as much
-              as marketers, and work with you and your sales team on what happens after the&nbsp;lead.
-            </Reveal>
+            {/* on its own page the page hero carries the heading and lead */}
+            {intro ? (
+              <>
+                <Reveal as="p" className="eyebrow eyebrow--accent" y={16}>
+                  Beyond marketing
+                </Reveal>
+                <SplitHeading text={"Not just likes and leads. Sales."} className="bx__title" accent={["Sales."]} />
+                <Reveal as="p" className="lead lead--muted-dark" delay={0.15}>
+                  Most marketing stops at posts, likes and lead counts. We think from inside your business, as consultants as
+                  much as marketers, and work with you and your sales team on what happens after the&nbsp;lead.
+                </Reveal>
+              </>
+            ) : null}
             <Reveal className="bx__founder" delay={0.25}>
               <p className="eyebrow eyebrow--accent">The founder advantage</p>
               <p className="bx__founder-text">We have built and run businesses ourselves. So we look at yours the way you&nbsp;do.</p>
