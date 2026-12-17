@@ -7,11 +7,10 @@ export const site = {
     "Between Global is a founder-led business growth collective in Kerala. Independent specialists in branding, business consulting, digital marketing, social media marketing, websites and SEO form one team around your business, and you work with them directly.",
   email: "mail@betweenglobal.com",
   phones: [
-    { label: "+91 99470 76790", href: "tel:+919947076790" },
     { label: "+91 80753 96790", href: "tel:+918075396790" },
     { label: "+91 88487 92235", href: "tel:+918848792235" },
   ],
-  whatsappNumber: "919947076790",
+  whatsappNumber: "918075396790",
   region: "Kerala",
   country: "IN",
   // Fill these in when the profiles are live. Empty ones are not rendered.
