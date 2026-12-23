@@ -4,6 +4,7 @@ import { motion, useInView } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { TeamMember } from "@/content/home";
+import { Face } from "@/components/ui/Face";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -89,7 +90,7 @@ export function RoomStage({
               animate={{ left: `${s.x}%`, top: `${s.y}%`, scale: s.in ? 1 : 0.7, opacity: s.in ? 1 : 0.4 }}
               transition={{ type: "spring", stiffness: 90, damping: 16, delay: i * 0.04 }}
             >
-              {m.initials}
+              <Face id={m.initials} />
               {s.lead ? <i className="proom__lead">{headLabel}</i> : null}
             </motion.span>
           );
@@ -139,7 +140,7 @@ function Brief({ p, i, on, onActive }: { p: Project; i: number; on: boolean; onA
           <ul className="brief-row__faces" aria-hidden="true">
             {p.room.map((r) => (
               <li key={r.id} className={r.lead ? "is-lead" : ""}>
-                {r.id}
+                <Face id={r.id} />
               </li>
             ))}
           </ul>

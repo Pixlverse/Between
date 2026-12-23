@@ -1,4 +1,5 @@
 import { shortName } from "@/content/pages";
+import { Face } from "@/components/ui/Face";
 
 /** "In the room ·" followed by a small stack of initials and the first names. */
 export function InTheRoom({ room, className }: { room: string[]; className?: string }) {
@@ -6,7 +7,9 @@ export function InTheRoom({ room, className }: { room: string[]; className?: str
     <p className={`inroom ${className ?? ""}`}>
       <span className="inroom__faces" aria-hidden="true">
         {room.map((id) => (
-          <i key={id}>{id}</i>
+          <i key={id}>
+            <Face id={id} />
+          </i>
         ))}
       </span>
       <span className="inroom__label">In the room · </span>

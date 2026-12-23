@@ -56,6 +56,13 @@ export type TeamMember = {
   org?: boolean;
   /** Portrait in /public, e.g. "/team/vk.jpg". Until set, a monogram portrait is drawn. */
   photo?: string;
+  /**
+   * Where the face is in the photo (0–1 across and down), and how far to zoom in on it for
+   * the small round avatars. Big portraits are cropped around the same point.
+   */
+  face?: { x: number; y: number; zoom: number };
+  /** "logo": the photo is a logo on white, so it is shown whole on a white plate, not cropped. */
+  plate?: "logo";
   /** For a studio: its wordmark (light version), shown in place of a portrait. */
   logo?: { src: string; width: number; height: number };
 };
@@ -63,6 +70,8 @@ export type TeamMember = {
 export const team: TeamMember[] = [
   {
     initials: "VK",
+    photo: "/team/vineeth.png",
+    face: { x: 0.54, y: 0.17, zoom: 2.6 },
     name: "Vineeth Kumar V",
     role: "Founder · Growth and search",
     bio: "Connects organic and AI search, Google Business Profile, ads and email. Wrote website content in 8 languages for a Sweden-based site.",
@@ -71,6 +80,8 @@ export const team: TeamMember[] = [
   },
   {
     initials: "AV",
+    photo: "/team/ananthu.jpeg",
+    face: { x: 0.52, y: 0.45, zoom: 1.7 },
     name: "Ananthu Vasudev",
     role: "Brand and strategy",
     bio: "Looks at the whole business before the marketing. Clients across 5 countries. LinkedIn Top Voice India 2024.",
@@ -86,6 +97,8 @@ export const team: TeamMember[] = [
   },
   {
     initials: "SK",
+    photo: "/team/sreeja.jpeg",
+    face: { x: 0.49, y: 0.41, zoom: 2.4 },
     name: "Sreeja K",
     role: "Content planning and writing",
     bio: "Content ideas, plans and writing, in Malayalam and English. Presents on video.",
@@ -100,6 +113,8 @@ export const team: TeamMember[] = [
   },
   {
     initials: "LJ",
+    photo: "/team/lijo.png",
+    face: { x: 0.47, y: 0.41, zoom: 1.7 },
     name: "Lijo John",
     role: "Ads and social media",
     bio: "Social media, page management, Meta Ads and Google Ads.",
@@ -107,6 +122,10 @@ export const team: TeamMember[] = [
   },
   {
     initials: "PX",
+    // the studio's own tile: its wordmark on white, shown whole
+    photo: "/team/pixlverse.png",
+    face: { x: 0.5, y: 0.5, zoom: 1 },
+    plate: "logo",
     name: "Pixlverse",
     org: true,
     logo: { src: "/brand/pixlverse-light.png", width: 800, height: 203 },
@@ -116,6 +135,8 @@ export const team: TeamMember[] = [
   },
   {
     initials: "SJ",
+    photo: "/team/savio.jpeg",
+    face: { x: 0.47, y: 0.46, zoom: 1.8 },
     name: "Dr. Savio Jacob",
     role: "Branding consultant",
     bio: "A practising dentist, in creative marketing since 17. Branding, content and AI.",

@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import type { TeamMember } from "@/content/home";
 import type { CaseStudy } from "@/content/pages";
+import { Face } from "@/components/ui/Face";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -37,7 +38,9 @@ export function RoomMatrix({ members, projects, names }: { members: TeamMember[]
             onFocus={() => setCol(m.initials)}
             onBlur={() => setCol(null)}
           >
-            <span className="matrix__chip">{m.initials}</span>
+            <span className="matrix__chip">
+              <Face id={m.initials} />
+            </span>
             <span className="matrix__first">{names[m.initials]}</span>
           </button>
         ))}

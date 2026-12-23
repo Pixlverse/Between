@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { team } from "@/content/home";
 import { caseStudies, heroServices } from "@/content/pages";
+import { Face } from "@/components/ui/Face";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const N = team.length;
@@ -102,7 +103,7 @@ export function RoundTable({ mode = "people" }: { mode?: "people" | "projects" |
               }}
               transition={{ type: "spring", stiffness: 80, damping: 14, delay: tick === 0 ? 0.5 + i * 0.07 : 0 }}
             >
-              {mode === "fill" && !on ? "" : m.initials}
+              {mode === "fill" && !on ? "" : <Face id={m.initials} size={80} />}
             </motion.span>
           );
         })}

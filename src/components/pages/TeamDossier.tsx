@@ -104,7 +104,7 @@ export function TeamDossier({ people }: { people: Person[] }) {
   return (
     <div className="dossier">
       <div className="dossier__stage" aria-hidden="true">
-        <div className="tstage__frame">
+        <div className={`tstage__frame${m.plate ? " is-plate" : ""}`}>
           <Portrait m={m} />
           <AnimatePresence initial={false}>
             <PixelWipe key={wipes} seed={wipes} />

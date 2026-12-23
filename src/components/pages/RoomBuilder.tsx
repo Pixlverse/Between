@@ -7,6 +7,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { team } from "@/content/home";
 import { buildPage, serviceRooms, shortName } from "@/content/pages";
 import { whatsappLink } from "@/lib/site";
+import { Face } from "@/components/ui/Face";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const r = buildPage.room;
@@ -63,7 +64,9 @@ export function RoomBuilder() {
                 <span className="svc__label">{s.label}</span>
                 <span className="svc__faces" aria-hidden="true">
                   {s.people.map((p) => (
-                    <i key={p}>{p}</i>
+                    <i key={p}>
+                      <Face id={p} />
+                    </i>
                   ))}
                 </span>
               </button>

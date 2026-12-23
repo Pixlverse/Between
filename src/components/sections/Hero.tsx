@@ -5,6 +5,7 @@ import { BrandName } from "@/components/ui/Logo";
 import { team } from "@/content/home";
 import { pages } from "@/lib/site";
 import { Dot } from "./SectionHead";
+import { Face } from "@/components/ui/Face";
 
 /** Hero: the promise on the left; on the right, a brief comes in and its room forms. */
 export function Hero() {
@@ -34,7 +35,7 @@ export function Hero() {
             <ul className="hero__faces" aria-hidden="true">
               {team.map((p, i) => (
                 <li key={p.initials} className={i < 2 ? "is-lead" : ""}>
-                  {p.initials}
+                  <Face id={p.initials} />
                 </li>
               ))}
             </ul>

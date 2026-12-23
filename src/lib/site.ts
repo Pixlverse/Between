@@ -16,7 +16,7 @@ export const site = {
   // Fill these in when the profiles are live. Empty ones are not rendered.
   social: {
     facebook: "",
-    instagram: "",
+    instagram: "https://www.instagram.com/betwe.en_global",
     linkedin: "",
   },
 } as const;

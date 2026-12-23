@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
+import { Face } from "@/components/ui/Face";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -217,7 +218,7 @@ export function RoomCard() {
                     exit={{ opacity: 0, scale: 0.6 }}
                     transition={{ duration: 0.4, ease: EASE }}
                   >
-                    {p}
+                    <Face id={p} />
                   </motion.li>
                 ))
               : null}
