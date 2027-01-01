@@ -1991,6 +1991,7 @@ ol {
 
 .portrait--plate .portrait__img {
   object-fit: contain;
+  object-position: 50% 50%;
   padding: 10%;
 }
 

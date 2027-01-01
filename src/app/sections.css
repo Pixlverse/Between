@@ -739,6 +739,8 @@
 
 .portrait__img {
   object-fit: cover;
+  /* every photo is a head-and-chest crop: in wide frames keep the head, lose the chest */
+  object-position: 50% 30%;
 }
 
 .portrait__mono {

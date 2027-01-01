@@ -36,7 +36,15 @@ export function Scramble({ text }: { text: string }) {
 }
 
 /** Portrait, or until a photo exists, a monogram print in the brand colours. */
-export function Portrait({ m, priority = false }: { m: TeamMember; priority?: boolean }) {
+export function Portrait({
+  m,
+  priority = false,
+  sizes = "(max-width: 900px) 90vw, 40vw",
+}: {
+  m: TeamMember;
+  priority?: boolean;
+  sizes?: string;
+}) {
   return (
     <div className={`portrait${m.lead ? " is-lead" : ""}${m.plate ? " portrait--plate" : ""}`}>
       {m.photo ? (
@@ -44,10 +52,9 @@ export function Portrait({ m, priority = false }: { m: TeamMember; priority?: bo
           src={m.photo}
           alt={m.name}
           fill
-          sizes="(max-width: 900px) 90vw, 40vw"
+          sizes={sizes}
           priority={priority}
           className="portrait__img"
-          style={m.face ? { objectPosition: `${m.face.x * 100}% ${m.face.y * 100}%` } : undefined}
         />
       ) : m.logo ? (
         <div className="portrait__mono portrait__mono--logo">

@@ -47,7 +47,7 @@ export function FounderWall() {
           transition={{ duration: 0.8, ease: EASE }}
         >
           <div className="wtile__face wtile__front">
-            <Portrait m={m} />
+            <Portrait m={m} sizes="(max-width: 900px) 45vw, 240px" />
             <span className="wtile__name">{m.logo ? "Pixlverse" : firstName(m.name)}</span>
           </div>
           <div className="wtile__face wtile__back">
