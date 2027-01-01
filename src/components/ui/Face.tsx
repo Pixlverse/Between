@@ -10,8 +10,9 @@ const byId = new Map(team.map((m) => [m.initials, m]));
 export function Face({ id, size = 64 }: { id: string; size?: number }) {
   const m = byId.get(id);
   if (!m?.photo) return <>{id}</>;
-  const { x, y, zoom } = m.face ?? { x: 0.5, y: 0.4, zoom: 1.4 };
-  const at = `${x * 100}% ${y * 100}%`;
+  // Every photo is cropped the same way (scripts/crop-team.mjs), so one zoom point fits all.
+  const at = m.plate ? "50% 50%" : "50% 47%";
+  const zoom = m.plate ? 1 : 1.45;
   return (
     <span className="face">
       <Image
